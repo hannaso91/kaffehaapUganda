@@ -1,3 +1,5 @@
+console.log("JavaScript fungerer!");
+
 'use strict';
 const select = (q) => document.querySelector(q);
 const selects = (q) => [...document.querySelectorAll(q)];
@@ -42,7 +44,11 @@ select('#donation-button').addEventListener('click',()=>{
     if(!info.hidden)info.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'})
 });
 
-select('#year').textContent=String(new Date().getFullYear());
+const yearElement = document.querySelector("#year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 const reveals=selects('[data-reveal]');
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{
     if(entry.isIntersecting){entry.target.classList.add('is-visible');
@@ -55,3 +61,22 @@ function updateProgress(){
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true}},{passive:true});updateProgress();
 
 
+// Hindrer høyreklikk på bilder
+document.addEventListener("contextmenu", function (event) {
+    const element = event.target;
+
+    if (
+        element.closest("img") ||
+        element.closest(".story-image") ||
+        element.closest(".hero-image-wrap")
+    ) {
+        event.preventDefault();
+    }
+});
+
+// Hindrer at bilder dras ut av nettsiden
+document.addEventListener("dragstart", function (event) {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
